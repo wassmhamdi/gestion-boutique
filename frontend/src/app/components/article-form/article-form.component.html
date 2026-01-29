@@ -1,0 +1,56 @@
+<div class="submit-form">
+  <div *ngIf="!submitted">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input
+        type="text"
+        class="form-control"
+        id="title"
+        required
+        [(ngModel)]="article.title"
+        name="title"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select class="form-control" id="category" required [(ngModel)]="article.category.id" name="category">
+          <option *ngFor="let cat of categories" [value]="cat.id">{{cat.name}}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Content</label>
+      <textarea
+        class="form-control"
+        id="content"
+        required
+        [(ngModel)]="article.content"
+        name="content"
+        rows="5"
+      ></textarea>
+    </div>
+    
+    <div class="form-group">
+        <label for="logo">Article Image</label>
+        <input
+            type="file"
+            class="form-control-file"
+            id="logo"
+            (change)="onFileSelected($event)"
+            accept="image/*"
+        />
+        <div *ngIf="article.logo" class="mt-2">
+            <img [src]="article.logo" class="img-thumbnail" style="max-height: 200px;" alt="Preview">
+        </div>
+    </div>
+
+    <button (click)="saveArticle()" class="btn btn-success">Submit</button>
+  </div>
+
+  <div *ngIf="submitted">
+    <h4>Article was submitted successfully!</h4>
+    <button class="btn btn-success" (click)="newArticle()">Add Another</button>
+    <button class="btn btn-primary" routerLink="/articles">Back to List</button>
+  </div>
+</div>

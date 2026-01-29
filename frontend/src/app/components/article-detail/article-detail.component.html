@@ -1,0 +1,20 @@
+<div *ngIf="article" class="container">
+    <h2>{{ article.title }}</h2>
+    <div class="mb-3">
+        <span class="badge badge-info">{{ article.category?.name }}</span>
+        <span class="text-muted ml-3">{{ article.creationDate | date:'medium' }}</span>
+    </div>
+    
+    <div *ngIf="article.logo" class="mb-3">
+        <img [src]="article.logo" alt="Article Logo" style="max-width: 100%; height: auto; max-height: 300px;">
+    </div>
+    
+    <div class="content">
+        {{ article.content }}
+    </div>
+    
+    <div class="mt-4">
+        <button class="btn btn-primary" routerLink="/articles">Back to List</button>
+        <button class="btn btn-warning ml-2" routerLink="/articles/edit/{{article.id}}">Edit</button>
+    </div>
+</div>

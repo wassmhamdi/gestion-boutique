@@ -1,0 +1,26 @@
+<div class="list row">
+  <div class="col-md-8">
+    <h4>Categories List</h4>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let category of categories">
+                <td>{{ category.name }}</td>
+                <td>{{ category.description }}</td>
+                <td>
+                    <button class="btn btn-sm btn-warning" routerLink="/categories/edit/{{category.id}}">Edit</button>
+                    <button class="btn btn-sm btn-danger ml-2" (click)="deleteCategory(category.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <button class="btn btn-success" routerLink="/categories/add">Add Category</button>
+  </div>
+</div>
